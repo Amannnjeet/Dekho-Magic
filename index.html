@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Holi Special Gift 🎁</title>
+    <style>
+        body { margin: 0; padding: 0; background-color: #000; font-family: 'Arial', sans-serif; overflow: hidden; touch-action: none; }
+        
+        #content {
+            display: flex; justify-content: center; align-items: center; height: 100vh;
+            background: linear-gradient(45deg, #f44336, #e91e63, #9c27b0, #3f51b5, #00bcd4, #4caf50, #ffeb3b, #ff9800);
+            background-size: 600% 600%; animation: rainbow 4s ease infinite; color: white; text-align: center;
+        }
+
+        @keyframes rainbow { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+        #freeze-layer { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999; display: none; cursor: none; }
+
+        h1 { font-size: 2.5rem; text-shadow: 3px 3px 15px rgba(0,0,0,0.6); margin: 10px; }
+        .btn-start { padding: 15px 30px; font-size: 1.2rem; background: #fff; color: #000; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div id="freeze-layer"></div>
+
+    <div id="content">
+        <div id="start-screen">
+            <h1>🎨 Holi Surprise for You! 🌈</h1>
+            <p>Click niche wale button pe karo magic dekhne ke liye</p>
+            <button class="btn-start" onclick="startPrank()">Dekho Magic ✨</button>
+        </div>
+        <div id="wish-screen" style="display:none;">
+            <h1>Bura Na Maano Holi Hai! 🎈</h1>
+            <p>Aap fass chuke hain 😂</p>
+        </div>
+    </div>
+
+    <audio id="annoyingSound" loop>
+        <source src="https://www.soundjay.com/buttons/beep-01a.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const audio = document.getElementById('annoyingSound');
+        const freezeLayer = document.getElementById('freeze-layer');
+        const startScreen = document.getElementById('start-screen');
+        const wishScreen = document.getElementById('wish-screen');
+        const content = document.getElementById('content');
+
+        // Back button ko disable karne ka trap
+        function preventBack() {
+            window.history.pushState(null, "", window.location.href);
+            window.onpopstate = function() {
+                window.history.pushState(null, "", window.location.href);
+            };
+        }
+
+        function startPrank() {
+            // Full screen mode active
+            let elem = document.documentElement;
+            if (elem.requestFullscreen) elem.requestFullscreen();
+            
+            preventBack();
+            
+            // Step 1: 10 Second Freeze (Nothing happens)
+            startScreen.style.display = 'none';
+            wishScreen.style.display = 'block';
+            freezeLayer.style.display = 'block';
+
+            // Step 2: 10 sec baad wishes dikhao
+            setTimeout(() => {
+                freezeLayer.style.display = 'none'; // Thodi der ke liye free
+
+                // Step 3: 5 sec baad BLACK SCREEN + LOUD SOUND + FINAL FREEZE
+                setTimeout(() => {
+                    content.style.display = 'none';
+                    document.body.style.backgroundColor = 'black';
+                    freezeLayer.style.display = 'block';
+                    audio.play(); // Sound start
+
+                    // Step 4: Final 10 sec freeze ke baad sab normal
+                    setTimeout(() => {
+                        audio.pause();
+                        freezeLayer.style.display = 'none';
+                        alert("Holi Mubarak! Prank kaisa laga? 😂");
+                    }, 10000);
+
+                }, 5000);
+            }, 10000);
+        }
+
+        // Initial setup for back button trap
+        window.onload = preventBack;
+    </script>
+</body>
+</html>
